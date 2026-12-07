@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f3e9;
+  --foreground: #24312a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: #f7f3e9;
+  --color-paper: #fffdf7;
+  --color-ink: #24312a;
+  --color-moss: #4c6b54;
+  --color-moss-dark: #2f4a3a;
+  --color-sage: #dde6d5;
+  --color-clay: #bf6b4a;
+  --color-sand: #ede2cb;
+  --color-tide: #4e7e8c;
+  --font-sans: var(--font-noto-sans-thai);
+  --font-serif: var(--font-noto-serif-thai);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto-sans-thai), system-ui, sans-serif;
+}
+
+::selection {
+  background: #dde6d5;
+  color: #24312a;
+}
+
+.soil-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+}
+
+.soil-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  cursor: grab;
+}
+
+.soil-range::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: grab;
+}
+
+.soil-range:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
