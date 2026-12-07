@@ -29,7 +29,7 @@ export function SoilLab() {
     <section id="lab" className="mx-auto w-full max-w-5xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold tracking-wide text-moss">
-          ลองเลื่อนดู
+          ลองเลื่อนดู · ฟีเจอร์ 2
         </p>
         <h2 className="mt-2 font-serif text-3xl font-semibold leading-snug text-ink sm:text-4xl">
           ดินค่าตัวเลขนี้ ปลูกอะไรได้

@@ -1,8 +1,14 @@
 import { SoilLab } from "@/components/soil-lab";
 import {
+  AcidLeafArt,
+  AcidSoilArt,
+  HeroSoilArt,
+  SalineLeafArt,
+  SalineSoilArt,
+} from "@/components/soil-art";
+import {
   ACID_PLANTS,
   ACID_SYMPTOMS,
-  CHECK_STEPS,
   SALINE_PLANTS,
   SALINE_SYMPTOMS,
   SOURCES,
@@ -85,23 +91,20 @@ export default function Home() {
           </div>
 
           <div className="relative mx-auto w-full max-w-5xl px-4 pb-14 sm:px-6">
-            <div className="grid gap-3 sm:grid-cols-3">
-              {CHECK_STEPS.map((step, index) => (
-                <div
-                  key={step.title}
-                  className="rounded-2xl border border-ink/10 bg-paper/80 p-4"
-                >
-                  <span className="font-serif text-sm font-semibold text-clay">
-                    ขั้น {index + 1}
-                  </span>
-                  <p className="mt-1 text-sm font-semibold text-ink">
-                    {step.title}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink/60">
-                    {step.detail}
-                  </p>
-                </div>
-              ))}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-ink/10 bg-paper/70 px-4 py-3 text-sm text-ink/70">
+              <span className="font-semibold text-moss">เช็กดินได้ 3 ทาง</span>
+              <span aria-hidden className="text-ink/25">
+                |
+              </span>
+              <span>ดูต้นไม้และผิวดิน</span>
+              <span aria-hidden className="text-ink/30">
+                →
+              </span>
+              <span>ชุดตรวจ pH / EC</span>
+              <span aria-hidden className="text-ink/30">
+                →
+              </span>
+              <span>ส่งตรวจที่สถานีพัฒนาที่ดิน</span>
             </div>
           </div>
         </section>
@@ -110,7 +113,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-sm font-semibold tracking-wide text-moss">
-                รู้จักก่อนแก้
+                ฟีเจอร์ 1 · รู้จักก่อนแก้
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold leading-snug sm:text-4xl">
                 ดินเปรี้ยว กับ ดินเค็ม ต่างกันตรงไหน
@@ -122,7 +125,10 @@ export default function Home() {
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <article className="rounded-[2rem] border border-clay/25 bg-paper p-5 sm:p-6">
+              <article className="overflow-hidden rounded-[2rem] border border-clay/25 bg-paper p-5 sm:p-6">
+                <div className="-mx-5 -mt-5 mb-5 aspect-[16/9] overflow-hidden bg-[#F2DFC9] sm:-mx-6 sm:-mt-6">
+                  <AcidSoilArt />
+                </div>
                 <div className="flex items-center gap-3">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-clay/12 font-serif text-base font-semibold text-clay">
                     pH
@@ -152,7 +158,10 @@ export default function Home() {
                 </dl>
               </article>
 
-              <article className="rounded-[2rem] border border-tide/25 bg-paper p-5 sm:p-6">
+              <article className="overflow-hidden rounded-[2rem] border border-tide/25 bg-paper p-5 sm:p-6">
+                <div className="-mx-5 -mt-5 mb-5 aspect-[16/9] overflow-hidden bg-[#E7E7DE] sm:-mx-6 sm:-mt-6">
+                  <SalineSoilArt />
+                </div>
                 <div className="flex items-center gap-3">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-tide/12 font-serif text-base font-semibold text-tide">
                     EC
@@ -193,7 +202,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-5xl rounded-[2.5rem] bg-moss-dark px-5 py-12 text-cream sm:px-8 sm:py-16">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-sm font-semibold tracking-wide text-sage">
-                ก่อนจะสาย
+                ก่อนจะสาย · ฟีเจอร์ 3
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold leading-snug sm:text-4xl">
                 ต้นไม้บอกเราได้ ก่อนดินจะพัง
@@ -293,7 +302,10 @@ function SymptomCard({
   const dot = accent === "clay" ? "bg-clay" : "bg-tide";
 
   return (
-    <article className="rounded-3xl bg-paper p-5 text-ink sm:p-6">
+    <article className="overflow-hidden rounded-3xl bg-paper p-5 text-ink sm:p-6">
+      <div className="-mx-5 -mt-5 mb-4 aspect-[16/9] overflow-hidden bg-[#FBF7EC] sm:-mx-6 sm:-mt-6">
+        {accent === "clay" ? <AcidLeafArt /> : <SalineLeafArt />}
+      </div>
       <h3 className="font-serif text-xl font-semibold">{title}</h3>
       <p className={`mt-0.5 text-xs ${accentText}`}>{subtitle}</p>
       <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink/75">
@@ -323,42 +335,51 @@ function SymptomCard({
 
 function SampleCard() {
   return (
-    <div className="rounded-[2rem] border border-ink/10 bg-paper p-5 shadow-[0_30px_80px_-45px_rgba(36,49,42,0.55)] sm:p-6">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold">ผลตรวจดิน (ตัวอย่าง)</p>
-        <span className="rounded-full bg-sage/70 px-2.5 py-1 text-[11px] font-medium text-moss-dark">
+    <div className="mx-auto w-full max-w-lg overflow-hidden rounded-[2rem] border border-ink/10 bg-paper shadow-[0_30px_80px_-45px_rgba(36,49,42,0.55)] lg:max-w-none">
+      <div className="relative">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-[#FBF8F0]">
+          <HeroSoilArt />
+        </div>
+        <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-[11px] font-medium text-moss-dark backdrop-blur">
           แปลงผักหลังบ้าน
+        </span>
+        <span className="absolute right-4 top-4 rounded-full bg-paper/90 px-2.5 py-1 text-[11px] font-medium text-ink/55 backdrop-blur">
+          ตัวอย่าง
         </span>
       </div>
 
-      <div className="mt-4 space-y-4">
-        <Meter
-          label="pH"
-          value="4.2"
-          note="เปรี้ยว"
-          color="#C4663C"
-          percent={30}
-        />
-        <Meter
-          label="EC"
-          value="0.94"
-          note="เค็มมาก"
-          color="#C2744A"
-          percent={47}
-        />
-      </div>
+      <div className="p-5 sm:p-6">
+        <p className="text-sm font-semibold">ผลตรวจดิน</p>
 
-      <div className="mt-5 rounded-2xl bg-sand/50 p-4">
-        <p className="text-xs font-semibold text-ink/45">สรุปให้</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink/75">
-          ดินนี้ต้องแก้สองเรื่อง เริ่มจากใส่ปูนขาวก่อน
-          แล้วล้างเกลือด้วยน้ำจืดพร้อมทำทางระบายน้ำ
+        <div className="mt-3 space-y-4">
+          <Meter
+            label="pH"
+            value="4.2"
+            note="เปรี้ยว"
+            color="#C4663C"
+            percent={30}
+          />
+          <Meter
+            label="EC"
+            value="0.94"
+            note="เค็มมาก"
+            color="#C2744A"
+            percent={47}
+          />
+        </div>
+
+        <div className="mt-4 rounded-2xl bg-sand/50 p-4">
+          <p className="text-xs font-semibold text-ink/45">สรุปให้</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink/75">
+            ดินนี้ต้องแก้สองเรื่อง เริ่มจากใส่ปูนขาวก่อน
+            แล้วล้างเกลือด้วยน้ำจืดพร้อมทำทางระบายน้ำ
+          </p>
+        </div>
+
+        <p className="mt-3 text-center text-xs text-ink/40">
+          ลองเลื่อนค่าจริงได้ในส่วนถัดไป
         </p>
       </div>
-
-      <p className="mt-4 text-center text-xs text-ink/40">
-        ลองเลื่อนค่าจริงได้ในส่วนถัดไป
-      </p>
     </div>
   );
 }
