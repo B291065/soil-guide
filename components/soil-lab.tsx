@@ -26,7 +26,7 @@ export function SoilLab() {
   const needsLime = lime.perRai.high > 0;
 
   return (
-    <section id="lab" className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+    <section id="lab" className="mx-auto w-full max-w-5xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold tracking-wide text-moss">
           ลองเลื่อนดู
@@ -52,7 +52,7 @@ export function SoilLab() {
               role="tab"
               aria-selected={mode === "ph"}
               onClick={() => setMode("ph")}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition sm:px-5 ${
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 sm:px-5 ${
                 mode === "ph"
                   ? "bg-paper text-ink shadow-sm"
                   : "text-ink/55 hover:text-ink"
@@ -65,7 +65,7 @@ export function SoilLab() {
               role="tab"
               aria-selected={mode === "ec"}
               onClick={() => setMode("ec")}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition sm:px-5 ${
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 sm:px-5 ${
                 mode === "ec"
                   ? "bg-paper text-ink shadow-sm"
                   : "text-ink/55 hover:text-ink"
@@ -76,6 +76,7 @@ export function SoilLab() {
           </div>
         </div>
 
+        <div key={mode} className="panel-in">
         <div className="mt-7 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-sm text-ink/55">
@@ -89,7 +90,7 @@ export function SoilLab() {
             </p>
           </div>
           <span
-            className="rounded-full px-4 py-1.5 text-sm font-semibold text-white"
+            className="rounded-full px-4 py-1.5 text-sm font-semibold text-white transition-colors duration-300"
             style={{ backgroundColor: band.color }}
           >
             {band.label}
@@ -169,7 +170,7 @@ export function SoilLab() {
                   type="button"
                   onClick={() => setTexture(key)}
                   aria-pressed={texture === key}
-                  className={`rounded-full px-3 py-1.5 text-sm transition ${
+                  className={`rounded-full px-3 py-1.5 text-sm transition active:scale-95 ${
                     texture === key
                       ? "bg-moss text-white"
                       : "border border-ink/15 bg-paper text-ink/70 hover:border-moss/40"
@@ -257,6 +258,7 @@ export function SoilLab() {
             </p>
           </div>
         )}
+        </div>
       </div>
     </section>
   );

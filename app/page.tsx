@@ -28,7 +28,7 @@ export default function Home() {
             </a>
             <a
               href="#lab"
-              className="rounded-full bg-moss px-4 py-2 font-medium text-cream transition hover:bg-moss-dark"
+              className="rounded-full bg-moss px-4 py-2 font-medium text-cream transition hover:bg-moss-dark active:scale-95"
             >
               เช็กค่าดิน
             </a>
@@ -65,13 +65,13 @@ export default function Home() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#lab"
-                  className="rounded-full bg-moss px-6 py-3 text-sm font-semibold text-cream shadow-sm transition hover:bg-moss-dark"
+                  className="rounded-full bg-moss px-6 py-3 text-sm font-semibold text-cream shadow-sm transition hover:bg-moss-dark active:scale-[0.98]"
                 >
                   เริ่มเช็กค่าดิน
                 </a>
                 <a
                   href="#symptoms"
-                  className="rounded-full border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:border-moss/40"
+                  className="rounded-full border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:border-moss/40 active:scale-[0.98]"
                 >
                   ดูอาการที่ต้นไม้ฟ้อง
                 </a>
@@ -106,7 +106,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="compare" className="border-y border-ink/10 bg-[#f2ecdd]/70">
+        <section id="compare" className="scroll-mt-24 border-y border-ink/10 bg-[#f2ecdd]/70">
           <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-sm font-semibold tracking-wide text-moss">
@@ -189,7 +189,7 @@ export default function Home() {
 
         <SoilLab />
 
-        <section id="symptoms" className="px-4 pb-16 sm:px-6">
+        <section id="symptoms" className="scroll-mt-24 px-4 pb-16 sm:px-6">
           <div className="mx-auto w-full max-w-5xl rounded-[2.5rem] bg-moss-dark px-5 py-12 text-cream sm:px-8 sm:py-16">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-sm font-semibold tracking-wide text-sage">
