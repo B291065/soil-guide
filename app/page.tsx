@@ -1,5 +1,6 @@
 import { SoilLab } from "@/components/soil-lab";
 import { SoilStory } from "@/components/soil-story";
+import { ShareQr } from "@/components/share-qr";
 import {
   AcidLeafArt,
   HeroSoilArt,
@@ -157,6 +158,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <ShareQr />
 
         <footer className="border-t border-ink/10 px-4 pb-10 pt-8 sm:px-6">
           <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
