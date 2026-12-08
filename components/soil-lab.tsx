@@ -192,7 +192,7 @@ export function SoilLab() {
                   aria-pressed={texture === key}
                   className={`rounded-full px-3 py-1.5 text-sm transition active:scale-95 ${
                     texture === key
-                      ? "bg-moss text-white"
+                      ? "bg-moss text-cream"
                       : "border border-ink/15 bg-paper text-ink/70 hover:border-moss/40"
                   }`}
                 >
@@ -229,7 +229,7 @@ export function SoilLab() {
                       aria-pressed={areaUnit === unit}
                       className={`rounded-full px-3 py-1 text-xs font-semibold transition active:scale-95 ${
                         areaUnit === unit
-                          ? "bg-moss text-white"
+                          ? "bg-moss text-cream"
                           : "text-ink/60 hover:text-ink"
                       }`}
                     >

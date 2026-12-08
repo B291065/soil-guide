@@ -1,28 +1,81 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f7f3e9;
   --foreground: #24312a;
+
+  --cream: #f7f3e9;
+  --paper: #fffdf7;
+  --ink: #24312a;
+  --moss: #4c6b54;
+  --moss-dark: #2f4a3a;
+  --sage: #dde6d5;
+  --clay: #bf6b4a;
+  --sand: #ede2cb;
+  --tide: #4e7e8c;
+  --forest: #2f4a3a;
+  --mist: #f7f3e9;
+
+  color-scheme: only light;
+}
+
+.dark {
+  --background: #121714;
+  --foreground: #e8ecdf;
+
+  --cream: #121714;
+  --paper: #1b221d;
+  --ink: #e8ecdf;
+  --moss: #8fb992;
+  --moss-dark: #b6d8b8;
+  --sage: #2a352c;
+  --clay: #dd9470;
+  --sand: #262d24;
+  --tide: #82b1be;
+  --forest: #1c2a20;
+  --mist: #f2f5ea;
+
+  color-scheme: only dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-cream: #f7f3e9;
-  --color-paper: #fffdf7;
-  --color-ink: #24312a;
-  --color-moss: #4c6b54;
-  --color-moss-dark: #2f4a3a;
-  --color-sage: #dde6d5;
-  --color-clay: #bf6b4a;
-  --color-sand: #ede2cb;
-  --color-tide: #4e7e8c;
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-moss: var(--moss);
+  --color-moss-dark: var(--moss-dark);
+  --color-sage: var(--sage);
+  --color-clay: var(--clay);
+  --color-sand: var(--sand);
+  --color-tide: var(--tide);
+  --color-forest: var(--forest);
+  --color-mist: var(--mist);
   --font-sans: var(--font-noto-sans-thai);
   --font-serif: var(--font-noto-serif-thai);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto-sans-thai), system-ui, sans-serif;
+}
+
+::selection {
+  background: #dde6d5;
+  color: #24312a;
+}
+
+.dark ::selection {
+  background: #3a4a3c;
+  color: #f2f5ea;
 }
 
 @keyframes panel-in {
@@ -38,27 +91,6 @@ html {
 
 .panel-in {
   animation: panel-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .panel-in {
-    animation: none;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-noto-sans-thai), system-ui, sans-serif;
-}
-
-::selection {
-  background: #dde6d5;
-  color: #24312a;
 }
 
 .soil-range {
@@ -90,4 +122,14 @@ body {
 
 .soil-range:active::-webkit-slider-thumb {
   cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .panel-in {
+    animation: none;
+  }
 }

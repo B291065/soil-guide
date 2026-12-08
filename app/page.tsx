@@ -1,6 +1,7 @@
 import { SoilLab } from "@/components/soil-lab";
 import { SoilStory } from "@/components/soil-story";
 import { ShareQr } from "@/components/share-qr";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   AcidLeafArt,
   HeroSoilArt,
@@ -26,7 +27,7 @@ export default function Home() {
             </span>
             <span className="font-serif text-lg font-semibold">ดินดี</span>
           </a>
-          <nav className="flex items-center gap-4 text-sm text-ink/65">
+          <nav className="flex items-center gap-2 text-sm text-ink/65 sm:gap-4">
             <a className="hidden hover:text-ink sm:block" href="#compare">
               รู้จักดิน
             </a>
@@ -39,6 +40,7 @@ export default function Home() {
             >
               เช็กค่าดิน
             </a>
+            <ThemeToggle />
           </nav>
         </div>
       </header>
@@ -115,15 +117,15 @@ export default function Home() {
         <SoilLab />
 
         <section id="symptoms" className="scroll-mt-24 px-4 pb-16 sm:px-6">
-          <div className="mx-auto w-full max-w-5xl rounded-[2.5rem] bg-moss-dark px-5 py-12 text-cream sm:px-8 sm:py-16">
+          <div className="mx-auto w-full max-w-5xl rounded-[2.5rem] bg-forest px-5 py-12 text-mist sm:px-8 sm:py-16">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold tracking-wide text-sage">
+              <p className="text-sm font-semibold tracking-wide text-mist/70">
                 ก่อนจะสาย · ฟีเจอร์ 3
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold leading-snug sm:text-4xl">
                 ต้นไม้บอกเราได้ ก่อนดินจะพัง
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-cream/70">
+              <p className="mt-3 text-base leading-relaxed text-mist/70">
                 อาการของดินเปรี้ยวกับดินเค็มคล้ายกันในภาพรวม
                 แต่ถ้าดูให้ละเอียดจะแยกออก และเลือกแก้ได้ถูกฝั่ง
               </p>
@@ -146,11 +148,11 @@ export default function Home() {
               />
             </div>
 
-            <div className="mt-8 rounded-2xl border border-cream/15 bg-cream/5 p-5">
-              <p className="text-sm font-semibold text-cream">
+            <div className="mt-8 rounded-2xl border border-mist/15 bg-mist/5 p-5">
+              <p className="text-sm font-semibold text-mist">
                 ถ้าเจอหลายอาการพร้อมกัน
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-cream/70">
+              <p className="mt-1 text-sm leading-relaxed text-mist/70">
                 เป็นไปได้ว่าดินมีทั้งสองปัญหา เก็บตัวอย่างดินหลายจุดในแปลง
                 ผสมรวมกัน แล้วส่งตรวจ pH กับ EC พร้อมกัน
                 จะได้ไม่เสียเงินซื้อปูนหรือยิปซัมผิดทาง
@@ -230,8 +232,8 @@ function SymptomCard({
   const dot = accent === "clay" ? "bg-clay" : "bg-tide";
 
   return (
-    <article className="overflow-hidden rounded-3xl bg-paper p-5 text-ink sm:p-6">
-      <div className="-mx-5 -mt-5 mb-4 aspect-[16/9] overflow-hidden bg-[#FBF7EC] sm:-mx-6 sm:-mt-6">
+    <article className="overflow-hidden rounded-3xl bg-paper p-5 text-ink ring-1 ring-mist/10 sm:p-6">
+      <div className="-mx-5 -mt-5 mb-4 aspect-[16/9] overflow-hidden bg-paper sm:-mx-6 sm:-mt-6">
         {accent === "clay" ? <AcidLeafArt /> : <SalineLeafArt />}
       </div>
       <h3 className="font-serif text-xl font-semibold">{title}</h3>
@@ -265,7 +267,7 @@ function SampleCard() {
   return (
     <div className="mx-auto w-full max-w-lg overflow-hidden rounded-[2rem] border border-ink/10 bg-paper shadow-[0_30px_80px_-45px_rgba(36,49,42,0.55)] lg:max-w-none">
       <div className="relative">
-        <div className="aspect-[16/10] w-full overflow-hidden bg-[#FBF8F0]">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-paper">
           <HeroSoilArt />
         </div>
         <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-[11px] font-medium text-moss-dark backdrop-blur">

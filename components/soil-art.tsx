@@ -8,8 +8,8 @@ export function HeroSoilArt() {
     >
       <defs>
         <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FBF8F0" />
-          <stop offset="100%" stopColor="#F0EAD9" />
+          <stop offset="0%" style={{ stopColor: "var(--paper)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--sand)" }} />
         </linearGradient>
         <linearGradient id="heroTop" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#8A6A4C" />
@@ -33,8 +33,8 @@ export function HeroSoilArt() {
       </defs>
 
       <rect width="800" height="500" fill="url(#heroSky)" />
-      <circle cx="660" cy="110" r="58" fill="#EADFC8" />
-      <circle cx="660" cy="110" r="36" fill="#F1E8D4" />
+      <circle cx="660" cy="110" r="58" style={{ fill: "var(--sand)" }} />
+      <circle cx="660" cy="110" r="36" style={{ fill: "var(--paper)", opacity: 0.7 }} />
 
       <g clipPath="url(#heroCut)">
         <rect x="60" y="250" width="680" height="86" fill="url(#heroTop)" />
@@ -111,8 +111,7 @@ export function AcidLeafArt() {
           <path d="M400 44c96 42 152 122 152 202 0 92-70 158-152 158s-152-66-152-158c0-80 56-160 152-202Z" />
         </clipPath>
       </defs>
-      <rect width="800" height="450" fill="#FBF7EC" />
-
+      
       <path
         d="M400 44c96 42 152 122 152 202 0 92-70 158-152 158s-152-66-152-158c0-80 56-160 152-202Z"
         fill="#CDBF74"
@@ -180,8 +179,7 @@ export function SalineLeafArt() {
           <stop offset="100%" stopColor="#5F8557" />
         </linearGradient>
       </defs>
-      <rect width="800" height="450" fill="#FBF7EC" />
-
+      
       <path
         d="M400 44c96 42 152 122 152 202 0 92-70 158-152 158s-152-66-152-158c0-80 56-160 152-202Z"
         fill="#9A5B33"

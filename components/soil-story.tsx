@@ -4,7 +4,7 @@ export function SoilStory() {
   return (
     <section
       id="compare"
-      className="scroll-mt-24 border-y border-ink/10 bg-[#f2ecdd]/70"
+      className="scroll-mt-24 border-y border-ink/10 bg-sand/40"
     >
       <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-2xl text-center">
@@ -173,8 +173,8 @@ function StoryCard({
             sizes="(max-width: 768px) 100vw, 480px"
             className={`object-cover ${tone === "tide" ? "object-top" : ""}`}
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent p-4 pt-10">
-            <p className="text-xs leading-relaxed text-cream/95">{caption}</p>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1c2a20]/85 to-transparent p-4 pt-10">
+            <p className="text-xs leading-relaxed text-mist/95">{caption}</p>
           </div>
         </div>
 
