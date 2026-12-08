@@ -205,6 +205,17 @@ const LIME_KG_PER_PH: Record<Texture, number> = {
 
 const RAI_IN_SQM = 1600;
 
+export type AreaUnit = "sqm" | "wah" | "rai";
+
+export const AREA_UNITS: Record<
+  AreaUnit,
+  { label: string; short: string; toSqm: number; step: number }
+> = {
+  sqm: { label: "ตารางเมตร", short: "ตร.ม.", toSqm: 1, step: 1 },
+  wah: { label: "ตารางวา", short: "ตร.ว.", toSqm: 4, step: 1 },
+  rai: { label: "ไร่", short: "ไร่", toSqm: RAI_IN_SQM, step: 0.01 },
+};
+
 export function limeEstimate(ph: number, texture: Texture, areaSqm: number) {
   const gap = Math.max(0, 6.5 - ph);
   const base = gap * LIME_KG_PER_PH[texture];
@@ -212,8 +223,12 @@ export function limeEstimate(ph: number, texture: Texture, areaSqm: number) {
     low: Math.round((base * 0.85) / 10) * 10,
     high: Math.round((base * 1.15) / 10) * 10,
   };
-  const perArea = Math.round((base / RAI_IN_SQM) * areaSqm);
-  const bags = Math.ceil(perRai.high / 50);
+  const scale = areaSqm / RAI_IN_SQM;
+  const perArea = {
+    low: Math.round(perRai.low * scale),
+    high: Math.round(perRai.high * scale),
+  };
+  const bags = Math.ceil(perArea.high / 50);
   return { perRai, perArea, bags };
 }
 

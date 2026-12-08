@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import {
+  AREA_UNITS,
   EC_GRADIENT,
   PH_GRADIENT,
   TEXTURE_LABELS,
   findEcBand,
   findPhBand,
   limeEstimate,
+  type AreaUnit,
   type Texture,
 } from "@/lib/soil-data";
 
@@ -19,11 +21,29 @@ export function SoilLab() {
   const [ec, setEc] = useState(0.6);
   const [texture, setTexture] = useState<Texture>("loam");
   const [area, setArea] = useState("100");
+  const [areaUnit, setAreaUnit] = useState<AreaUnit>("sqm");
 
   const band = mode === "ph" ? findPhBand(ph) : findEcBand(ec);
   const areaNumber = Math.max(0, Number(area) || 0);
-  const lime = limeEstimate(ph, texture, areaNumber);
+  const areaSqm = areaNumber * AREA_UNITS[areaUnit].toSqm;
+  const lime = limeEstimate(ph, texture, areaSqm);
   const needsLime = lime.perRai.high > 0;
+
+  const areaText = areaNumber.toLocaleString("th-TH", {
+    maximumFractionDigits: areaUnit === "rai" ? 3 : 2,
+  });
+
+  const changeUnit = (next: AreaUnit) => {
+    if (next === areaUnit) return;
+    const sqm = areaNumber * AREA_UNITS[areaUnit].toSqm;
+    const converted = sqm / AREA_UNITS[next].toSqm;
+    const rounded =
+      next === "rai"
+        ? Math.round(converted * 1000) / 1000
+        : Math.round(converted * 100) / 100;
+    setArea(rounded > 0 ? String(rounded) : "");
+    setAreaUnit(next);
+  };
 
   return (
     <section id="lab" className="mx-auto w-full max-w-5xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
@@ -181,23 +201,46 @@ export function SoilLab() {
               ))}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <label
-                htmlFor="area"
-                className="text-xs font-medium text-ink/50"
-              >
-                ขนาดแปลง
-              </label>
-              <input
-                id="area"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                value={area}
-                onChange={(event) => setArea(event.target.value)}
-                className="w-24 rounded-xl border border-ink/15 bg-paper px-3 py-2 text-sm outline-none focus:border-moss"
-              />
-              <span className="text-sm text-ink/55">ตร.ม.</span>
+            <div className="mt-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <label
+                  htmlFor="area"
+                  className="text-xs font-medium text-ink/50"
+                >
+                  ขนาดแปลง
+                </label>
+                <input
+                  id="area"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  step={AREA_UNITS[areaUnit].step}
+                  value={area}
+                  onChange={(event) => setArea(event.target.value)}
+                  aria-label={`ขนาดแปลง หน่วย${AREA_UNITS[areaUnit].label}`}
+                  className="w-24 rounded-xl border border-ink/15 bg-paper px-3 py-2 text-sm outline-none focus:border-moss"
+                />
+                <div className="inline-flex rounded-full bg-paper p-1 ring-1 ring-ink/10">
+                  {(Object.keys(AREA_UNITS) as AreaUnit[]).map((unit) => (
+                    <button
+                      key={unit}
+                      type="button"
+                      onClick={() => changeUnit(unit)}
+                      aria-pressed={areaUnit === unit}
+                      className={`rounded-full px-3 py-1 text-xs font-semibold transition active:scale-95 ${
+                        areaUnit === unit
+                          ? "bg-moss text-white"
+                          : "text-ink/60 hover:text-ink"
+                      }`}
+                    >
+                      {AREA_UNITS[unit].short}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-1.5 text-xs text-ink/40">
+                1 ไร่ = 400 ตร.ว. = 1,600 ตร.ม.
+              </p>
             </div>
 
             <div className="mt-4 rounded-xl bg-paper p-4">
@@ -214,9 +257,18 @@ export function SoilLab() {
                     </span>
                   </p>
                   <p className="mt-1 text-sm text-ink/60">
-                    แปลง {areaNumber.toLocaleString("th-TH")} ตร.ม. ใช้ประมาณ{" "}
+                    แปลง {areaText} {AREA_UNITS[areaUnit].short}
+                    {areaUnit !== "sqm"
+                      ? ` (${areaSqm.toLocaleString("th-TH", {
+                          maximumFractionDigits: 0,
+                        })} ตร.ม.)`
+                      : ""}{" "}
+                    ใช้ประมาณ{" "}
                     <span className="font-semibold text-ink">
-                      {lime.perArea.toLocaleString("th-TH")} กก.
+                      {lime.perArea.low === lime.perArea.high
+                        ? lime.perArea.low.toLocaleString("th-TH")
+                        : `${lime.perArea.low.toLocaleString("th-TH")}-${lime.perArea.high.toLocaleString("th-TH")}`}{" "}
+                      กก.
                     </span>{" "}
                     หรือราว {lime.bags} กระสอบ (50 กก.)
                   </p>
