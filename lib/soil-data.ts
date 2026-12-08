@@ -248,3 +248,14 @@ export const SOURCES = [
     href: "http://clgc.agri.kps.ku.ac.th/research/poster/kps63/kukps2563-10-3.pdf",
   },
 ];
+
+export const IMAGE_SOURCES = [
+  {
+    label: "ภาพดินเปรี้ยว: 108 Techno Farm",
+    href: "https://108technofarm.com/uploads/20180823150607xt.jpg",
+  },
+  {
+    label: "ภาพดินเค็ม: เทคโนโลยีชาวบ้าน",
+    href: "https://www.technologychaoban.com/wp-content/uploads/2024/03/%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%99-01.jpg",
+  },
+];

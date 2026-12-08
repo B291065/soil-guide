@@ -1,14 +1,14 @@
 import { SoilLab } from "@/components/soil-lab";
+import { SoilStory } from "@/components/soil-story";
 import {
   AcidLeafArt,
-  AcidSoilArt,
   HeroSoilArt,
   SalineLeafArt,
-  SalineSoilArt,
 } from "@/components/soil-art";
 import {
   ACID_PLANTS,
   ACID_SYMPTOMS,
+  IMAGE_SOURCES,
   SALINE_PLANTS,
   SALINE_SYMPTOMS,
   SOURCES,
@@ -70,20 +70,20 @@ export default function Home() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  href="#lab"
+                  href="#compare"
                   className="rounded-full bg-moss px-6 py-3 text-sm font-semibold text-cream shadow-sm transition hover:bg-moss-dark active:scale-[0.98]"
                 >
-                  เริ่มเช็กค่าดิน
+                  เริ่มจากดินเปรี้ยว
                 </a>
                 <a
-                  href="#symptoms"
+                  href="#lab"
                   className="rounded-full border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:border-moss/40 active:scale-[0.98]"
                 >
-                  ดูอาการที่ต้นไม้ฟ้อง
+                  ข้ามไปเช็กค่าดิน
                 </a>
               </div>
               <p className="mt-3 text-xs text-ink/45">
-                ใช้เวลา 3 นาที ไม่ต้องสมัคร ใช้ได้บนมือถือ
+                อ่าน 2 นาที แล้วไปเช็กค่าดินของตัวเอง ใช้ได้บนมือถือ
               </p>
             </div>
 
@@ -109,92 +109,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="compare" className="scroll-mt-24 border-y border-ink/10 bg-[#f2ecdd]/70">
-          <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold tracking-wide text-moss">
-                ฟีเจอร์ 1 · รู้จักก่อนแก้
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold leading-snug sm:text-4xl">
-                ดินเปรี้ยว กับ ดินเค็ม ต่างกันตรงไหน
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink/65">
-                สองอย่างนี้ทำให้ต้นไม้แสดงอาการคล้ายกัน แต่ตัวเลขที่ใช้วัด
-                และวิธีแก้คนละทาง ใช้ปูนแก้ดินเค็มไม่ได้ผล และใช้ยิปซัมแก้ดินเปรี้ยวก็ไม่ตรงจุด
-              </p>
-            </div>
-
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <article className="overflow-hidden rounded-[2rem] border border-clay/25 bg-paper p-5 sm:p-6">
-                <div className="-mx-5 -mt-5 mb-5 aspect-[16/9] overflow-hidden bg-[#F2DFC9] sm:-mx-6 sm:-mt-6">
-                  <AcidSoilArt />
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-clay/12 font-serif text-base font-semibold text-clay">
-                    pH
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold">ดินเปรี้ยว</h3>
-                    <p className="text-xs text-ink/50">วัดด้วยค่า pH ต่ำกว่า 5.5</p>
-                  </div>
-                </div>
-                <dl className="mt-4 space-y-3 text-sm leading-relaxed">
-                  <Row
-                    label="คืออะไร"
-                    value="ดินที่มีกรดสะสมสูง บางพื้นที่เกิดจากไพไรต์ในดินทำปฏิกิริยากับอากาศ กลายเป็นกรดกำมะถัน"
-                  />
-                  <Row
-                    label="เห็นได้จาก"
-                    value="ใบเหลืองแม้ใส่ปุ๋ย รากสั้นสีดำ ต้นแคระ และอาจเจอชั้นดินสีเหลืองฟางข้าวเมื่อขุดลึก"
-                  />
-                  <Row
-                    label="เจอบ่อยที่"
-                    value="ที่ลุ่มภาคกลาง เช่น ปทุมธานี นครนายก ฉะเชิงเทรา สมุทรปราการ และที่ลุ่มชายฝั่ง"
-                  />
-                  <Row
-                    label="แก้ด้วย"
-                    value="ปูนขาว ปูนมาร์ล หรือโดโลไมต์ เพื่อยก pH พร้อมเติมอินทรียวัตถุและควบคุมไม่ให้ดินแห้งจัด"
-                  />
-                </dl>
-              </article>
-
-              <article className="overflow-hidden rounded-[2rem] border border-tide/25 bg-paper p-5 sm:p-6">
-                <div className="-mx-5 -mt-5 mb-5 aspect-[16/9] overflow-hidden bg-[#E7E7DE] sm:-mx-6 sm:-mt-6">
-                  <SalineSoilArt />
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-tide/12 font-serif text-base font-semibold text-tide">
-                    EC
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold">ดินเค็ม</h3>
-                    <p className="text-xs text-ink/50">
-                      วัดด้วยค่า EC สูงกว่า 0.35 mS/cm (แบบ 1:5)
-                    </p>
-                  </div>
-                </div>
-                <dl className="mt-4 space-y-3 text-sm leading-relaxed">
-                  <Row
-                    label="คืออะไร"
-                    value="ดินที่มีเกลือละลายอยู่มาก จนรากพืชดูดน้ำได้ยากขึ้น แม้ดินจะดูชื้นอยู่ก็ตาม"
-                  />
-                  <Row
-                    label="เห็นได้จาก"
-                    value="คราบขาวผิวดินหลังน้ำแห้ง ขอบใบไหม้ ต้นแคระ และตายเป็นหย่อม ๆ ไม่ทั่วแปลง"
-                  />
-                  <Row
-                    label="เจอบ่อยที่"
-                    value="ภาคอีสานที่มีชั้นเกลือใต้ดิน เช่น โคราช ขอนแก่น มหาสารคาม และพื้นที่ชายฝั่งที่น้ำทะเลหนุน"
-                  />
-                  <Row
-                    label="แก้ด้วย"
-                    value="ทำทางระบายน้ำ ล้างเกลือด้วยน้ำจืด คลุมดินลดการระเหย และเลือกพืชทนเค็มระหว่างฟื้นดิน"
-                  />
-                </dl>
-              </article>
-            </div>
-          </div>
-        </section>
+        <SoilStory />
 
         <SoilLab />
 
@@ -253,7 +168,7 @@ export default function Home() {
               </p>
             </div>
             <div className="text-xs text-ink/50">
-              <p className="font-medium text-ink/60">แหล่งอ้างอิง</p>
+              <p className="font-medium text-ink/60">แหล่งอ้างอิงข้อมูล</p>
               <ul className="mt-1 space-y-1">
                 {SOURCES.map((source) => (
                   <li key={source.href}>
@@ -268,19 +183,29 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+
+              <p className="mt-4 font-medium text-ink/60">แหล่งที่มาของภาพ</p>
+              <ul className="mt-1 space-y-1">
+                {IMAGE_SOURCES.map((source) => (
+                  <li key={source.href}>
+                    <a
+                      className="underline decoration-ink/20 underline-offset-2 hover:text-ink"
+                      href={source.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 max-w-[18rem] leading-relaxed text-ink/40">
+                ภาพถ่ายใช้ประกอบการเรียนรู้ ลิขสิทธิ์เป็นของเจ้าของแหล่งที่มา
+              </p>
             </div>
           </div>
         </footer>
       </main>
-    </div>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-xs font-semibold text-ink/45">{label}</dt>
-      <dd className="mt-0.5 text-ink/75">{value}</dd>
     </div>
   );
 }
