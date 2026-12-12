@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PlantScene } from "@/components/plant-scene";
 import {
   AREA_UNITS,
   EC_GRADIENT,
@@ -77,7 +78,8 @@ export function SoilLab() {
         </h2>
         <p className="mt-3 text-base leading-relaxed text-ink/65">
           เลือกดูได้สองค่า: pH บอกว่าดินเปรี้ยวหรือด่าง และ EC บอกว่าดินเค็มแค่ไหน
-          สองค่านี้แยกกัน แก้คนละวิธี
+          สองค่านี้แยกกัน แก้คนละวิธี ลองเลื่อนสไลเดอร์แล้วดูต้นไม้จำลองด้านล่าง
+          กับวิธีแก้ไปพร้อมกัน
         </p>
       </div>
 
@@ -137,6 +139,8 @@ export function SoilLab() {
             {band.label}
           </span>
         </div>
+
+        <PlantScene mode={mode} value={mode === "ph" ? ph : ec} />
 
         <div className="mt-6">
           <SoilSlider
