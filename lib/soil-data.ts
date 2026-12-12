@@ -99,7 +99,7 @@ export const PH_BANDS: SoilBand[] = [
       "ด่างชัด พืชขาดเหล็ก สังกะสี และแมงกานีสได้ง่าย แม้ดินจะมีธาตุนั้นอยู่",
     crops: ["ข้าว", "ปาล์มน้ำมัน", "ฝ้าย"],
     action:
-      "ใส่กำมะถันผงหรืออินทรียวัตถุ ถ้าเป็นดินโซดิกให้ใช้ยิปซัมและระบายน้ำ",
+      "ใส่กำมะถันผง 80-150 กก./ไร่ ร่วมกับอินทรียวัตถุ แล้วรอ 4-8 สัปดาห์ ถ้าเป็นดินโซดิกให้ใช้ยิปซัมคู่กับการระบายน้ำ",
   },
   {
     min: 8.5,
@@ -110,7 +110,7 @@ export const PH_BANDS: SoilBand[] = [
       "ดินด่างมาก ปรับแก้ได้ช้า ต้องเลือกพืชทนด่างไปก่อนระหว่างปรับปรุง",
     crops: ["ข้าวบางพันธุ์", "พืชทนด่าง"],
     action:
-      "ใช้กำมะถันผงร่วมกับอินทรียวัตถุต่อเนื่องหลายฤดู และเลือกพืชทนด่าง",
+      "ใช้กำมะถันผงปีละ 100-150 กก./ไร่ ต่อเนื่อง 2-3 ปี ร่วมกับอินทรียวัตถุ และเลือกพืชทนด่าง",
   },
 ];
 
@@ -153,7 +153,7 @@ export const EC_BANDS: SoilBand[] = [
       "พืชทั่วไปเริ่มแคระ ขอบใบไหม้ ต้องจัดการก่อนปลูกพืชที่อ่อนต่อเกลือ",
     crops: ["ข้าว", "มันสำปะหลัง", "ปาล์มน้ำมัน", "แตงโม"],
     action:
-      "ล้างเกลือด้วยน้ำจืดพร้อมทำทางระบายน้ำ ใส่ยิปซัมถ้าเป็นดินโซดิก และคลุมดิน",
+      "ล้างเกลือด้วยน้ำจืดพร้อมทำทางระบายน้ำ ถ้าเป็นดินโซดิกให้ใส่ยิปซัมกับอินทรียวัตถุ และคลุมดินกันเกลือขึ้นซ้ำ",
   },
   {
     min: 0.65,
@@ -164,7 +164,7 @@ export const EC_BANDS: SoilBand[] = [
       "พืชส่วนใหญ่โตไม่ได้เต็มที่ ต้องเลือกพืชทนเค็มและล้างเกลือก่อน",
     crops: ["ข้าวทนเค็ม", "กระถิน", "หม่อน", "มะพร้าว"],
     action:
-      "ทำร่องระบายน้ำ ล้างเกลือหลายรอบด้วยน้ำจืด และปลูกพืชทนเค็มระหว่างฟื้นดิน",
+      "ทำร่องระบายน้ำ ล้างเกลือหลายรอบด้วยน้ำจืด ใส่ยิปซัมถ้า ESP สูง และปลูกพืชทนเค็มระหว่างฟื้นดิน",
   },
   {
     min: 0.95,
@@ -175,7 +175,7 @@ export const EC_BANDS: SoilBand[] = [
       "ดินเค็มหนัก ปลูกพืชเศรษฐกิจได้ยาก ต้องฟื้นดินก่อนเป็นฤดูกาล",
     crops: ["ชะคราม", "ต้นจาก", "หญ้าชอบเกลือ"],
     action:
-      "ต้องมีระบบระบายน้ำและน้ำจืดล้างเกลือต่อเนื่อง ปรึกษาสถานีพัฒนาที่ดินในพื้นที่",
+      "ต้องมีระบบระบายน้ำและน้ำจืดล้างเกลือต่อเนื่อง ใส่ยิปซัมถ้าเป็นดินโซดิก และปรึกษาสถานีพัฒนาที่ดินในพื้นที่",
   },
 ];
 
@@ -203,9 +203,16 @@ const LIME_KG_PER_PH: Record<Texture, number> = {
   clay: 360,
 };
 
-const RAI_IN_SQM = 1600;
+const SULFUR_KG_PER_PH: Record<Texture, number> = {
+  sand: 45,
+  loam: 80,
+  clay: 120,
+};
 
-export type AreaUnit = "sqm" | "wah" | "rai";
+const RAI_IN_SQM = 1600;
+const NGAN_IN_SQM = 400;
+
+export type AreaUnit = "sqm" | "wah" | "ngan" | "rai";
 
 export const AREA_UNITS: Record<
   AreaUnit,
@@ -213,6 +220,7 @@ export const AREA_UNITS: Record<
 > = {
   sqm: { label: "ตารางเมตร", short: "ตร.ม.", toSqm: 1, step: 1 },
   wah: { label: "ตารางวา", short: "ตร.ว.", toSqm: 4, step: 1 },
+  ngan: { label: "งาน", short: "งาน", toSqm: NGAN_IN_SQM, step: 1 },
   rai: { label: "ไร่", short: "ไร่", toSqm: RAI_IN_SQM, step: 0.01 },
 };
 
@@ -230,6 +238,70 @@ export function limeEstimate(ph: number, texture: Texture, areaSqm: number) {
   };
   const bags = Math.ceil(perArea.high / 50);
   return { perRai, perArea, bags };
+}
+
+export function sulfurEstimate(ph: number, texture: Texture, areaSqm: number) {
+  const gap = Math.max(0, ph - 6.5);
+  const base = gap * SULFUR_KG_PER_PH[texture];
+  const perRai = {
+    low: Math.round((base * 0.8) / 5) * 5,
+    high: Math.round((base * 1.2) / 5) * 5,
+  };
+  const scale = areaSqm / RAI_IN_SQM;
+  const perArea = {
+    low: Math.round(perRai.low * scale),
+    high: Math.round(perRai.high * scale),
+  };
+  const bags = Math.ceil(perArea.high / 25);
+  return { perRai, perArea, bags };
+}
+
+export type EspBand = {
+  min: number;
+  max: number;
+  label: string;
+  low: number;
+  high: number;
+};
+
+export const ESP_BANDS: EspBand[] = [
+  { min: 0, max: 15, label: "ไม่ใช่ดินโซดิก", low: 0, high: 0 },
+  { min: 15, max: 20, label: "โซดิกเล็กน้อย", low: 200, high: 400 },
+  { min: 20, max: 30, label: "โซดิกปานกลาง", low: 400, high: 800 },
+  { min: 30, max: 100, label: "โซดิกมาก", low: 800, high: 1200 },
+];
+
+export function findEspBand(esp: number) {
+  return (
+    ESP_BANDS.find((band) => esp >= band.min && esp < band.max) ??
+    ESP_BANDS[ESP_BANDS.length - 1]
+  );
+}
+
+const GYPSUM_TEXTURE_FACTOR: Record<Texture, number> = {
+  sand: 0.6,
+  loam: 0.8,
+  clay: 1,
+};
+
+export function gypsumEstimate(
+  esp: number,
+  texture: Texture,
+  areaSqm: number,
+) {
+  const band = findEspBand(esp);
+  const factor = GYPSUM_TEXTURE_FACTOR[texture];
+  const perRai = {
+    low: Math.round((band.low * factor) / 50) * 50,
+    high: Math.round((band.high * factor) / 50) * 50,
+  };
+  const scale = areaSqm / RAI_IN_SQM;
+  const perArea = {
+    low: Math.round(perRai.low * scale),
+    high: Math.round(perRai.high * scale),
+  };
+  const bags = Math.ceil(perArea.high / 50);
+  return { band, perRai, perArea, bags };
 }
 
 export const ACID_SYMPTOMS = [
@@ -261,6 +333,14 @@ export const SOURCES = [
   {
     label: "คำแนะนำการใช้ปูนขาวและปูนมาร์ล (KU)",
     href: "http://clgc.agri.kps.ku.ac.th/research/poster/kps63/kukps2563-10-3.pdf",
+  },
+  {
+    label: "กำมะถันผงลด pH ดินด่าง (เกษตรกรไทย)",
+    href: "https://kasettakonthai.com/articles/soil-water-fertilizer-soil-test-ph-670",
+  },
+  {
+    label: "ยิปซัมกับดินโซดิก (เกษตรกรไทย)",
+    href: "https://kasettakonthai.com/articles/soil-water-fertilizer-gypsum-clay-soil-cost",
   },
 ];
 
