@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ดินดี · สไลด์นำเสนอ</title>
+    <meta name="description" content="สไลด์สรุปเว็บดินดี เว็บช่วยแยกดินเปรี้ยวกับดินเค็ม" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f7f3e9;
+        --paper: #fffdf7;
+        --ink: #24312a;
+        --moss: #4c6b54;
+        --moss-dark: #35503f;
+        --sage: #dde6d5;
+        --clay: #bf6b4a;
+        --sand: #ede2cb;
+        --tide: #4e7e8c;
+        --muted: rgba(36, 49, 42, 0.7);
+        --line: rgba(36, 49, 42, 0.12);
+        --scale: 1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: #e9e3d5;
+        color: var(--ink);
+        font-family: "Noto Sans Thai", "Leelawadee UI", "Tahoma", system-ui,
+          sans-serif;
+        overflow: hidden;
+      }
+
+      .stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1280px;
+        height: 720px;
+        transform: translate(-50%, -50%) scale(var(--scale));
+        transform-origin: center center;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--cream);
+        box-shadow: 0 40px 90px -40px rgba(36, 49, 42, 0.55);
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 54px 68px 62px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 240ms ease, transform 240ms ease;
+        transform: translateY(8px);
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Noto Serif Thai", "Leelawadee UI", Georgia, serif;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 58px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+
+      h2 {
+        font-size: 42px;
+        line-height: 1.34;
+      }
+
+      h3 {
+        font-size: 23px;
+        line-height: 1.4;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--moss);
+      }
+
+      .lead {
+        font-size: 21px;
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 58ch;
+      }
+
+      .head {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 30px;
+      }
+
+      .body {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .grid-2.tight {
+        gap: 30px;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .bullets {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .bullets li {
+        position: relative;
+        padding-left: 26px;
+        font-size: 19px;
+        line-height: 1.6;
+        color: rgba(36, 49, 42, 0.84);
+      }
+
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--moss);
+      }
+
+      .bullets.clay li::before {
+        background: var(--clay);
+      }
+
+      .bullets.tide li::before {
+        background: var(--tide);
+      }
+
+      .shot {
+        width: 100%;
+        display: block;
+        border-radius: 14px;
+        border: 1px solid rgba(36, 49, 42, 0.1);
+        box-shadow: 0 22px 44px -28px rgba(36, 49, 42, 0.6);
+        background: var(--paper);
+      }
+
+      .shot-wrap {
+        position: relative;
+      }
+
+      .shot-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 96px;
+        border-radius: 0 14px 14px 0;
+        background: linear-gradient(
+          to right,
+          rgba(247, 243, 233, 0) 0%,
+          var(--cream) 92%
+        );
+        pointer-events: none;
+      }
+
+      .footer-note {
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(36, 49, 42, 0.55);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        background: var(--sage);
+        color: var(--moss-dark);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 17px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 15px 16px;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+        line-height: 1.5;
+      }
+
+      thead th {
+        font-size: 15px;
+        font-weight: 600;
+        color: rgba(36, 49, 42, 0.5);
+        border-bottom: 1px solid rgba(36, 49, 42, 0.2);
+      }
+
+      tbody th {
+        font-weight: 600;
+        color: rgba(36, 49, 42, 0.55);
+        width: 20%;
+      }
+
+      td strong {
+        font-weight: 600;
+      }
+
+      .col-acid {
+        color: #8d4b31;
+      }
+
+      .col-salt {
+        color: #345d68;
+      }
+
+      /* title slide */
+      .title {
+        background: radial-gradient(
+            120% 100% at 85% 0%,
+            rgba(221, 230, 213, 0.9) 0%,
+            rgba(247, 243, 233, 0) 60%
+          ),
+          var(--cream);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Noto Serif Thai", Georgia, serif;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--sage);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+      }
+
+      .title-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+      }
+
+      .title-body h1 {
+        font-size: 64px;
+      }
+
+      .meta {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--moss);
+        letter-spacing: 0.02em;
+      }
+
+      .title-foot {
+        font-size: 15px;
+        color: rgba(36, 49, 42, 0.5);
+      }
+
+      .quote {
+        margin-top: 24px;
+        padding: 20px 24px;
+        border-radius: 16px;
+        background: rgba(237, 226, 203, 0.55);
+        font-size: 19px;
+        line-height: 1.6;
+        color: rgba(36, 49, 42, 0.82);
+        border-left: 4px solid var(--clay);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .step {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 18px;
+      }
+
+      .step-n {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--tide);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .step p {
+        font-size: 16px;
+        line-height: 1.55;
+        color: rgba(36, 49, 42, 0.82);
+      }
+
+      .step strong {
+        display: block;
+        font-size: 17px;
+        margin-bottom: 3px;
+        color: var(--ink);
+      }
+
+      .feature-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .feature {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .feature .n {
+        font-family: "Noto Serif Thai", serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--moss);
+        line-height: 1;
+      }
+
+      .feature h3 {
+        font-size: 22px;
+      }
+
+      .feature p {
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .pill-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: auto;
+        padding-top: 10px;
+      }
+
+      .pill {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: var(--sage);
+        color: var(--moss-dark);
+      }
+
+      .pill.sand {
+        background: var(--sand);
+        color: #6a5a3f;
+      }
+
+      .closing {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+        background: radial-gradient(
+            90% 90% at 50% 110%,
+            rgba(221, 230, 213, 0.85) 0%,
+            rgba(247, 243, 233, 0) 65%
+          ),
+          var(--cream);
+      }
+
+      .closing h1 {
+        font-size: 52px;
+      }
+
+      .qr {
+        width: 190px;
+        height: 190px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 10px;
+      }
+
+      .closing-row {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        margin-top: 6px;
+      }
+
+      .closing-row .stack {
+        align-items: flex-start;
+        text-align: left;
+        gap: 10px;
+      }
+
+      .url {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--moss);
+      }
+
+      /* HUD */
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(36, 49, 42, 0.08);
+        z-index: 20;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--moss);
+        transition: width 200ms ease;
+      }
+
+      .hud {
+        position: fixed;
+        right: 18px;
+        bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 30;
+      }
+
+      .hud button {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(36, 49, 42, 0.18);
+        background: rgba(255, 253, 247, 0.9);
+        color: var(--ink);
+        font-size: 17px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .hud button:hover {
+        background: #fff;
+      }
+
+      .counter {
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(36, 49, 42, 0.6);
+        min-width: 54px;
+        text-align: center;
+      }
+
+      .notes {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: min(1100px, 94vw);
+        max-height: 34vh;
+        overflow: auto;
+        padding: 18px 22px;
+        background: rgba(36, 49, 42, 0.95);
+        color: #f7f3e9;
+        border-radius: 14px 14px 0 0;
+        font-size: 15px;
+        line-height: 1.7;
+        display: none;
+        z-index: 40;
+      }
+
+      .notes.on {
+        display: block;
+      }
+
+      .hint {
+        position: fixed;
+        left: 50%;
+        top: 18px;
+        transform: translateX(-50%);
+        background: rgba(36, 49, 42, 0.86);
+        color: #f7f3e9;
+        font-size: 13px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        z-index: 30;
+        transition: opacity 400ms ease;
+      }
+
+      .hint.hide {
+        opacity: 0;
+      }
+
+      @media print {
+        @page {
+          size: 1280px 720px;
+          margin: 0;
+        }
+
+        html,
+        body {
+          height: auto;
+          overflow: visible;
+          background: #fff;
+        }
+
+        .stage {
+          position: static;
+          transform: none;
+          width: 1280px;
+          height: auto;
+          box-shadow: none;
+          border-radius: 0;
+          overflow: visible;
+        }
+
+        .slide {
+          position: relative;
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: none;
+          width: 1280px;
+          height: 720px;
+          break-after: page;
+          page-break-after: always;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .progress,
+        .hud,
+        .notes,
+        .hint {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress"><span id="bar"></span></div>
+
+    <div class="stage" id="stage">
+      <!-- 1 -->
+      <section class="slide title active" data-note="เปิดด้วยคำถามสั้น ๆ ว่า ในแปลงของคุณ ดินเปรี้ยวหรือดินเค็ม แล้วบอกว่าวันนี้จะพาดูว่าเว็บนี้ช่วยตอบยังไง ใช้เวลาประมาณ 8 นาที">
+        <div class="brand"><span class="brand-mark">🌱</span> ดินดี</div>
+        <div class="title-body">
+          <p class="kicker">SHIFT · เว็บไซต์โครงงาน</p>
+          <h1>ดินเปรี้ยวหรือดินเค็ม<br />แยกให้ออก แล้วแก้ให้ถูก</h1>
+          <p class="lead">
+            เว็บช่วยอ่านค่า pH กับ EC แปลเป็นภาษาคน และคำนวณว่าต้องเติมอะไร
+            เท่าไร ใช้ได้บนมือถือ ไม่ต้องสมัคร
+          </p>
+          <p class="meta">soil-guide.vercel.app</p>
+        </div>
+        <div class="title-foot">เนื้อหาอ้างอิงจากหน่วยงานราชการไทย และใส่แหล่งที่มาไว้ท้ายเว็บ</div>
+      </section>
+
+      <!-- 2 -->
+      <section class="slide" data-note="เล่าปัญหาจากคนจริง ๆ ว่าอาการต้นไม้มันคล้ายกันมาก จนคนส่วนใหญ่เดา แล้วเดาผิดฝั่ง เสียเงินทั้งแปลง">
+        <div class="head">
+          <p class="kicker">ปัญหา</p>
+          <h2>ต้นไม้ฟ้อง แต่เราไม่รู้ว่าดินเป็นอะไร</h2>
+          <p class="lead">
+            ดินเปรี้ยวกับดินเค็มทำให้ต้นไม้ดูแย่คล้ายกัน แต่สาเหตุและวิธีแก้
+            อยู่คนละทางเลย
+          </p>
+        </div>
+        <div class="body">
+          <div class="feature-list">
+            <div class="feature">
+              <span class="n">01</span>
+              <h3>อาการคล้ายกัน</h3>
+              <p>ใบเหลือง ต้นแคระ โตช้า ทั้งสองแบบเลยแยกด้วยตาเปล่าไม่ค่อยออก</p>
+            </div>
+            <div class="feature">
+              <span class="n">02</span>
+              <h3>แก้ผิดฝั่ง</h3>
+              <p>
+                ใส่ปูนกับดินเค็ม เกลือก็ไม่ลด ใส่ยิปซัมกับดินเปรี้ยว pH ก็ไม่ขึ้น
+              </p>
+            </div>
+            <div class="feature">
+              <span class="n">03</span>
+              <h3>ผลที่ตามมา</h3>
+              <p>เสียค่าปูน ค่าปุ๋ย ค่าเมล็ดพันธุ์ และเสียรอบปลูกไปฟรี ๆ</p>
+            </div>
+          </div>
+          <p class="quote">
+            “ดินเปรี้ยวกับดินเค็มแก้คนละทาง แต่หน้าตาปัญหาคล้ายกันมาก”
+          </p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="slide" data-note="บอกโจทย์ให้ชัดว่าไม่ใช่ทำเว็บให้เกษตรกรเชี่ยวชาญ แต่ทำให้คนทั่วไปแยกออกใน 2 นาที แล้วรู้ว่าขั้นต่อไปคืออะไร">
+        <div class="head">
+          <p class="kicker">โจทย์</p>
+          <h2>แยกออกใน 2 นาที และรู้ว่าต้องทำอะไรต่อ</h2>
+          <p class="lead">
+            ไม่ต้องสอนให้เป็นนักวิชาการดิน ขอแค่บอกว่า “แปลงฉันเป็นอะไร
+            แล้วต้องเติมอะไร”
+          </p>
+        </div>
+        <div class="body">
+          <div class="feature-list">
+            <div class="feature">
+              <span class="n">1</span>
+              <h3>เห็นความต่าง</h3>
+              <p>เทียบดินเปรี้ยวกับดินเค็มด้วยรูปจริง ค่า และวิธีแก้ที่ถูกฝั่ง</p>
+              <div class="pill-row"><span class="pill">pH</span><span class="pill sand">EC</span></div>
+            </div>
+            <div class="feature">
+              <span class="n">2</span>
+              <h3>ลองเลื่อนดู</h3>
+              <p>สไลเดอร์ pH / EC พร้อมต้นไม้จำลอง และเครื่องคำนวณ 3 ตัว</p>
+              <div class="pill-row"><span class="pill">ปูน</span><span class="pill">กำมะถัน</span><span class="pill">ยิปซัม</span></div>
+            </div>
+            <div class="feature">
+              <span class="n">3</span>
+              <h3>อ่านต้นไม้เป็น</h3>
+              <p>อาการที่ใบบอกได้ ก่อนจะเสียทั้งแปลง และพืชที่ขึ้นเองบอกใบ้</p>
+              <div class="pill-row"><span class="pill">ใบ</span><span class="pill">ราก</span><span class="pill">วัชพืช</span></div>
+            </div>
+          </div>
+          <p class="footer-note">
+            คนที่ได้ใช้จริง: เกษตรกรรายย่อย · คนทำสวนหลังบ้าน · นักเรียนและครูที่เรียนเรื่องดิน
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="slide" data-note="โชว์หน้าแรก บอกว่าเปิดมาเจอคำถามเดียว ไม่มีเมนูเยอะ และมีปุ่มเดียวที่พาไปใช้จริง">
+        <div class="head">
+          <p class="kicker">หน้าตาเว็บ</p>
+          <h2>เปิดมาเจอคำถามเดียว ไม่ต้องเดาว่าเริ่มตรงไหน</h2>
+        </div>
+        <div class="body">
+          <div class="grid-2" style="grid-template-columns: 1.5fr 1fr; gap: 44px">
+            <div class="shot-wrap">
+              <img class="shot" src="hero-top.jpg" alt="หน้าแรกของเว็บดินดี" />
+            </div>
+            <div class="stack">
+              <ul class="bullets">
+                <li>รู้แค่ 2 ค่า pH กับ EC ก็วางแผนได้</li>
+                <li>3 ทางเช็กดิน ตั้งแต่ดูต้นไม้จนส่งตรวจ</li>
+                <li>มือถือใช้ได้ โหมดมืดก็มี</li>
+                <li>ไม่มีโฆษณา ไม่เก็บข้อมูลผู้ใช้</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="slide" data-note="ชี้ที่ภาพหน้าตัดดินเปรี้ยว จะเห็นชั้นสีเหลืองฟางข้าว คือจาโรไซต์ กับดินเค็มที่มีคราบขาวชัดเจน สองภาพนี้ทำให้คนเห็นความต่างทันที">
+        <div class="head">
+          <p class="kicker">ฟีเจอร์ 1 · รู้จักก่อนแก้</p>
+          <h2>เห็นความต่างด้วยภาพจริง ไม่ใช่แค่คำอธิบาย</h2>
+        </div>
+        <div class="body">
+          <div class="grid-2 tight">
+            <figure style="margin: 0">
+              <img class="shot" src="compare-acid.jpg" alt="การ์ดอธิบายดินเปรี้ยว" />
+              <figcaption class="footer-note">ดินเปรี้ยว pH ต่ำกว่า 5.5 · เห็นชั้นดินสีเหลืองฟางข้าว</figcaption>
+            </figure>
+            <figure style="margin: 0">
+              <img class="shot" src="compare-salt.jpg" alt="การ์ดอธิบายดินเค็ม" />
+              <figcaption class="footer-note">ดินเค็ม EC สูงกว่า 0.35 · มีคราบเกลือขาวผิวดิน</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="slide" data-note="ตารางนี้คือสรุปทั้งเว็บในหน้าเดียว เน้นบรรทัดสุดท้ายว่าสิ่งที่ห้ามทำคือจุดที่คนพลาดบ่อยที่สุด">
+        <div class="head">
+          <p class="kicker">ฟีเจอร์ 1 · สรุปให้เห็นชัด</p>
+          <h2>ต่างกันตรงไหน ดูตารางเดียวจบ</h2>
+        </div>
+        <div class="body">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th class="col-acid">ดินเปรี้ยว</th>
+                <th class="col-salt">ดินเค็ม</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>ค่าที่วัด</th>
+                <td>pH ต่ำกว่า 5.5</td>
+                <td>EC สูงกว่า 0.35 mS/cm (แบบ 1:5)</td>
+              </tr>
+              <tr>
+                <th>ต้นเหตุ</th>
+                <td>กรดกำมะถันในดินที่เกิดจากแร่ไฟไรต์</td>
+                <td>เกลือสะสมจากน้ำเค็มและปุ๋ย</td>
+              </tr>
+              <tr>
+                <th>อาการเด่น</th>
+                <td>ใบเหลืองทั้งใบ รากสั้น ดินมีจุดเหลือง</td>
+                <td>ขอบใบไหม้ก่อน ผิวดินมีคราบขาว</td>
+              </tr>
+              <tr>
+                <th>วิธีแก้</th>
+                <td>ใส่ปูน + อินทรียวัตถุ แล้วรอ 2-4 สัปดาห์</td>
+                <td>ระบายน้ำ + ล้างเกลือ + ยิปซัมถ้าโซดิก</td>
+              </tr>
+              <tr>
+                <th>ห้ามทำ</th>
+                <td><strong>ใส่ยิปซัมแทนปูน</strong> pH จะไม่ขึ้น</td>
+                <td><strong>ใส่ปูนแทนการล้างเกลือ</strong> เกลือไม่หาย</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="slide" data-note="โชว์ว่าพอเลื่อนสไลเดอร์ ต้นไม้หด สีใบเปลี่ยน และสีดินเปลี่ยนตาม พร้อมป้ายบอกว่าต้องเติมอะไร">
+        <div class="head">
+          <p class="kicker">ฟีเจอร์ 2 · ลองเลื่อนดู</p>
+          <h2>เลื่อนค่าแล้วเห็นผลทันที ทั้งต้นไม้ สีดิน และวิธีแก้</h2>
+        </div>
+        <div class="body">
+          <div class="grid-2" style="grid-template-columns: 1.5fr 1fr">
+            <img class="shot" src="lab-acid.jpg" alt="สไลเดอร์ pH กับต้นไม้จำลอง" />
+            <div class="stack">
+              <ul class="bullets clay">
+                <li>ต้นไม้โตหรือเหี่ยวตามค่าที่เลื่อน</li>
+                <li>สีใบ ราก และสีดินเปลี่ยนตาม</li>
+                <li>ป้ายบอกทันทีว่าต้องเติมปูนหรือกำมะถัน</li>
+                <li>ต่ำกว่า 6.5 คำนวณปูน สูงกว่า 7.5 คำนวณกำมะถัน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="slide" data-note="ย้ำว่าดินเค็มแก้ด้วยการล้างเกลือ ไม่ใช่ปูนหรือกำมะถัน และถ้าเป็นดินโซดิกจึงใช้ยิปซัมร่วม">
+        <div class="head">
+          <p class="kicker">ฟีเจอร์ 2 · ดินเค็ม</p>
+          <h2>ดินเค็มแก้ด้วยการล้างเกลือ ไม่ใช่ใส่ปูน</h2>
+        </div>
+        <div class="body">
+          <div class="grid-2">
+            <img class="shot" src="lab-ec.jpg" alt="สไลเดอร์ EC กับเกลือที่ผิวดิน" />
+            <div class="steps">
+              <div class="step">
+                <span class="step-n">1</span>
+                <p><strong>ทำทางระบายน้ำ</strong>ก่อน ไม่งั้นเกลือไหลกลับมา</p>
+              </div>
+              <div class="step">
+                <span class="step-n">2</span>
+                <p><strong>ใส่ยิปซัมถ้าโซดิก</strong>พร้อมอินทรียวัตถุ</p>
+              </div>
+              <div class="step">
+                <span class="step-n">3</span>
+                <p><strong>ล้างด้วยน้ำจืด</strong>ทำซ้ำ 2-3 รอบ วัด EC ใหม่</p>
+              </div>
+              <div class="step">
+                <span class="step-n">4</span>
+                <p><strong>คลุมดินหรือยกแปลง</strong>และปลูกพืชทนเค็มไปก่อน</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section class="slide" data-note="บอกว่าตัวเลขทุกตัวเป็นค่าประมาณจากตารางแนะนำ ไม่ใช่ผลแล็บ และมีหน่วยพื้นที่ให้เลือกถึง 4 หน่วย">
+        <div class="head">
+          <p class="kicker">ฟีเจอร์ 2 · เครื่องคำนวณ</p>
+          <h2>คำนวณว่าต้องซื้ออะไร กี่กระสอบ</h2>
+        </div>
+        <div class="body">
+          <table>
+            <thead>
+              <tr>
+                <th>ตัวช่วย</th>
+                <th>ใช้เมื่อ</th>
+                <th>คิดจาก</th>
+                <th>หน่วยซื้อ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>ปูนขาว / โดโลไมต์</th>
+                <td>pH ต่ำกว่า 6.5</td>
+                <td>เนื้อดิน + พื้นที่</td>
+                <td>กระสอบ 50 กก.</td>
+              </tr>
+              <tr>
+                <th>กำมะถันผง</th>
+                <td>pH สูงกว่า 7.5</td>
+                <td>เนื้อดิน + พื้นที่</td>
+                <td>กระสอบ 25 กก.</td>
+              </tr>
+              <tr>
+                <th>ยิปซัม</th>
+                <td>ESP 15% ขึ้นไป</td>
+                <td>ESP + เนื้อดิน + พื้นที่</td>
+                <td>กระสอบ 50 กก.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="footer-note">
+            1 ไร่ = 4 งาน = 400 ตร.ว. = 1,600 ตร.ม. · สลับหน่วยแล้วแปลงตัวเลขให้อัตโนมัติ<br />
+            ตัวเลขทั้งหมดเป็นค่าประมาณจากตารางแนะนำ ควรตรวจดินจริงก่อนซื้อจำนวนมาก
+          </p>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="slide" data-note="ชี้ว่าอาการของสองแบบแยกได้ด้วยตำแหน่งที่ใบเสีย คือเหลืองกลางใบกับไหม้ที่ขอบใบ และพืชที่ขึ้นเองก็บอกได้">
+        <div class="head">
+          <p class="kicker">ฟีเจอร์ 3 · ก่อนจะสาย</p>
+          <h2>ต้นไม้บอกได้ก่อนดินจะพัง</h2>
+        </div>
+        <div class="body">
+          <div class="grid-2" style="grid-template-columns: 1.6fr 1fr">
+            <img class="shot" src="symptoms.jpg" alt="การ์ดอาการต้นไม้จากดินเปรี้ยวและดินเค็ม" />
+            <div class="stack">
+              <ul class="bullets clay">
+                <li>ดินเปรี้ยว ใบเหลืองกลางใบ รากสั้น</li>
+                <li>ดินเค็ม ขอบใบไหม้ก่อน แล้วลามเข้าเส้นกลางใบ</li>
+                <li>พืชที่ขึ้นเองเป็นตัวบอก เช่น ผักกูดกับชะคราม</li>
+                <li>เจอหลายอาการพร้อมกัน ให้ตรวจ pH กับ EC พร้อมกัน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="slide" data-note="เล่าแบบสั้นว่าเลือกเครื่องมือให้น้อยที่สุด แต่พอต่อยอด และไม่มีฐานข้อมูลจึงไม่มีอะไรต้องดูแล">
+        <div class="head">
+          <p class="kicker">เบื้องหลัง</p>
+          <h2>สร้างด้วยของไม่กี่อย่าง แต่พอต่อยอดได้</h2>
+        </div>
+        <div class="body">
+          <div class="feature-list">
+            <div class="feature">
+              <span class="n">01</span>
+              <h3>Next.js + TypeScript</h3>
+              <p>หน้าเดียว โหลดเร็ว และตรวจชนิดข้อมูลก่อนพัง</p>
+            </div>
+            <div class="feature">
+              <span class="n">02</span>
+              <h3>SVG วาดเอง</h3>
+              <p>ต้นไม้ ดิน ใบไม้ และไอคอน ไม่ต้องโหลดไฟล์ภาพ</p>
+            </div>
+            <div class="feature">
+              <span class="n">03</span>
+              <h3>GitHub + Vercel</h3>
+              <p>push แล้วขึ้นเว็บใหม่เองใน 30 วินาที</p>
+            </div>
+          </div>
+          <p class="footer-note">
+            ไม่มีฐานข้อมูล ทุกอย่างคำนวณในเบราว์เซอร์ · ธีมมืดจำค่าไว้ในเครื่อง ·
+            รูปถ่ายจริง 2 รูปใส่เครดิตท้ายเว็บ
+          </p>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="slide" data-note="เล่าปัญหาที่เจอจริงและวิธีแก้สั้น ๆ ข้อละประโยค โดยเฉพาะเรื่องมือถือย้อมสีและกำมะถันที่คนชอบใช้ผิด">
+        <div class="head">
+          <p class="kicker">ระหว่างทาง</p>
+          <h2>ปัญหาที่เจอ และแก้อย่างไร</h2>
+        </div>
+        <div class="body">
+          <div class="feature-list" style="grid-template-columns: 1fr 1fr; gap: 18px">
+            <div class="feature">
+              <h3>มือถือย้อมสีเอง</h3>
+              <p>ปิดด้วย color-scheme และล็อกสีภาพต้นไม้ให้ตายตัว</p>
+            </div>
+            <div class="feature">
+              <h3>จำนวนกระสอบเกินจริง</h3>
+              <p>เดิมคิดจากต่อไร่ ตอนนี้คิดจากพื้นที่แปลงจริง</p>
+            </div>
+            <div class="feature">
+              <h3>กำมะถันถูกใช้ผิด</h3>
+              <p>แยกแท็บ pH กับ EC ให้ชัด กำมะถันใช้กับดินด่างเท่านั้น</p>
+            </div>
+            <div class="feature">
+              <h3>ตัวเลขไม่มีที่มา</h3>
+              <p>ใส่แหล่งอ้างอิงทุกค่าไว้ท้ายเว็บ และบอกว่าเป็นค่าประมาณ</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section class="slide closing" data-note="ปิดด้วยการชวนเปิดจริง บอกว่าถ้ามีผลตรวจดินอยู่แล้ว ลองกรอกดู แล้วติชมได้เลย">
+        <p class="kicker">ลองเปิดดู</p>
+        <h1>ดินดี · รู้ก่อนแก้ ประหยัดทั้งเงินและรอบปลูก</h1>
+        <div class="closing-row">
+          <img class="qr" src="../images/qr-soil-guide.png" alt="คิวอาร์โค้ดเว็บดินดี" />
+          <div class="stack">
+            <p class="url">soil-guide.vercel.app</p>
+            <p class="lead" style="font-size: 18px; max-width: 34ch">
+              ส่องคิวอาร์แล้วเปิดได้เลย ใช้ฟรี ไม่ต้องสมัคร
+              และมีแหล่งอ้างอิงให้ตรวจต่อ
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="hint" id="hint">กด → หรือคลิกขวาเพื่อไปสไลด์ถัดไป · N ดูโน้ตผู้พูด</div>
+
+    <div class="hud">
+      <button id="prev" aria-label="สไลด์ก่อนหน้า">←</button>
+      <span class="counter" id="counter">1 / 13</span>
+      <button id="next" aria-label="สไลด์ถัดไป">→</button>
+    </div>
+
+    <div class="notes" id="notes"><span id="noteText"></span></div>
+
+    <script>
+      const slides = [...document.querySelectorAll(".slide")];
+      const total = slides.length;
+      const counter = document.getElementById("counter");
+      const bar = document.getElementById("bar");
+      const notes = document.getElementById("notes");
+      const noteText = document.getElementById("noteText");
+      const hint = document.getElementById("hint");
+      let index = 0;
+
+      function fit() {
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        document.documentElement.style.setProperty("--scale", String(scale));
+      }
+
+      function render() {
+        slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+        counter.textContent = `${index + 1} / ${total}`;
+        bar.style.width = `${((index + 1) / total) * 100}%`;
+        noteText.textContent = slides[index].dataset.note || "";
+        try {
+          history.replaceState(null, "", `#${index + 1}`);
+        } catch (error) {}
+      }
+
+      function go(next) {
+        const target = Math.max(0, Math.min(total - 1, next));
+        if (target === index) return;
+        index = target;
+        render();
+      }
+
+      function toggleNotes() {
+        notes.classList.toggle("on");
+      }
+
+      document.getElementById("next").addEventListener("click", () => go(index + 1));
+      document.getElementById("prev").addEventListener("click", () => go(index - 1));
+
+      window.addEventListener("keydown", (event) => {
+        const key = event.key;
+        if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(key)) {
+          event.preventDefault();
+          go(index + 1);
+        } else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(key)) {
+          event.preventDefault();
+          go(index - 1);
+        } else if (key === "Home") {
+          go(0);
+        } else if (key === "End") {
+          go(total - 1);
+        } else if (key === "n" || key === "N") {
+          toggleNotes();
+        } else if (key === "f" || key === "F") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (event.target.closest(".hud") || event.target.closest(".notes")) return;
+        if (event.clientX > window.innerWidth * 0.5) go(index + 1);
+        else go(index - 1);
+      });
+
+      let touchX = null;
+      document.addEventListener(
+        "touchstart",
+        (event) => {
+          touchX = event.changedTouches[0].clientX;
+        },
+        { passive: true }
+      );
+      document.addEventListener(
+        "touchend",
+        (event) => {
+          if (touchX === null) return;
+          const dx = event.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+          touchX = null;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", fit);
+
+      const start = Number((location.hash || "").replace("#", ""));
+      if (Number.isFinite(start) && start >= 1 && start <= total) index = start - 1;
+
+      fit();
+      render();
+      setTimeout(() => hint.classList.add("hide"), 4000);
+    </script>
+  </body>
+</html>
