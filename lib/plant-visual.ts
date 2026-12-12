@@ -14,6 +14,12 @@ export type PlantVisual = {
   rootScale: number;
   salt: number;
   edgeBurn: number;
+  soilTop: string;
+  soilBottom: string;
+  soilBand: string;
+  soilEdge: string;
+  mottle: number;
+  crust: number;
   status: string;
   caption: string;
   hint: string;
@@ -203,6 +209,39 @@ export function getPlantVisual(mode: PlantMode, value: number): PlantVisual {
         ? "ดูแลตามปกติ"
         : "ล้างเกลือด้วยน้ำจืด";
 
+  const acid = mode === "ph" ? clamp((6.2 - value) / 2.2, 0, 1) : 0;
+  const alkaline = mode === "ph" ? clamp((value - 7.4) / 1.8, 0, 1) : 0;
+  const saline = mode === "ec" ? clamp((value - 0.15) / 0.85, 0, 1) : 0;
+
+  let soilTop = "#8C6C4D";
+  let soilBottom = "#72563C";
+  let soilBand = "#A98A63";
+  let soilEdge = "#B39370";
+
+  if (acid > 0) {
+    soilTop = mixHex(soilTop, "#A67C42", acid * 0.75);
+    soilBottom = mixHex(soilBottom, "#8A5F30", acid * 0.75);
+    soilBand = mixHex(soilBand, "#C7A455", acid * 0.95);
+    soilEdge = mixHex(soilEdge, "#D8BA73", acid * 0.95);
+  }
+
+  if (alkaline > 0) {
+    soilTop = mixHex(soilTop, "#A2937C", alkaline * 0.7);
+    soilBottom = mixHex(soilBottom, "#8E7F6B", alkaline * 0.7);
+    soilBand = mixHex(soilBand, "#D2C8B4", alkaline * 0.85);
+    soilEdge = mixHex(soilEdge, "#E2DAC8", alkaline * 0.85);
+  }
+
+  if (saline > 0) {
+    soilTop = mixHex(soilTop, "#8E8578", saline * 0.7);
+    soilBottom = mixHex(soilBottom, "#7B7266", saline * 0.7);
+    soilBand = mixHex(soilBand, "#CAC2B0", saline * 0.85);
+    soilEdge = mixHex(soilEdge, "#DCD5C4", saline * 0.85);
+  }
+
+  const mottle = acid > 0.05 ? clamp((acid - 0.05) / 0.55, 0, 1) : 0;
+  const crust = alkaline > 0.08 ? clamp((alkaline - 0.08) / 0.7, 0, 1) : 0;
+
   const valueLabel =
     mode === "ph" ? `pH ${value.toFixed(1)}` : `EC ${value.toFixed(2)}`;
 
@@ -218,6 +257,12 @@ export function getPlantVisual(mode: PlantMode, value: number): PlantVisual {
     rootScale,
     salt,
     edgeBurn,
+    soilTop,
+    soilBottom,
+    soilBand,
+    soilEdge,
+    mottle,
+    crust,
     status: state.status,
     caption: state.caption,
     hint,

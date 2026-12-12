@@ -35,6 +35,20 @@ const SALT = [
   { x: 548, y: 171, rx: 13, ry: 3 },
 ];
 
+const MOTTLES = [
+  { x: 246, y: 196, rx: 11, ry: 3.4, warm: 0 },
+  { x: 300, y: 226, rx: 15, ry: 5, warm: 1 },
+  { x: 362, y: 214, rx: 9, ry: 3, warm: 0 },
+  { x: 408, y: 236, rx: 18, ry: 5.4, warm: 1 },
+  { x: 470, y: 220, rx: 12, ry: 4, warm: 0 },
+  { x: 528, y: 232, rx: 16, ry: 4.6, warm: 1 },
+  { x: 590, y: 214, rx: 10, ry: 3.4, warm: 0 },
+  { x: 646, y: 190, rx: 8, ry: 2.8, warm: 1 },
+  { x: 702, y: 228, rx: 14, ry: 4.6, warm: 0 },
+  { x: 340, y: 186, rx: 7, ry: 2.4, warm: 1 },
+  { x: 574, y: 188, rx: 9, ry: 2.8, warm: 0 },
+];
+
 type TreeProps = {
   leafColor: string;
   leafShade: string;
@@ -177,9 +191,20 @@ export function PlantScene({ mode, value }: { mode: PlantMode; value: number }) 
               <stop offset="100%" stopColor="#F0E6D1" />
             </linearGradient>
             <linearGradient id="plantSoil" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8C6C4D" />
-              <stop offset="100%" stopColor="#72563C" />
+              <stop
+                offset="0%"
+                stopColor={visual.soilTop}
+                style={{ transition: "stop-color 520ms ease" }}
+              />
+              <stop
+                offset="100%"
+                stopColor={visual.soilBottom}
+                style={{ transition: "stop-color 520ms ease" }}
+              />
             </linearGradient>
+            <filter id="mottleBlur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.4" />
+            </filter>
           </defs>
 
           <rect width="900" height="240" fill="url(#plantSky)" />
@@ -192,8 +217,20 @@ export function PlantScene({ mode, value }: { mode: PlantMode; value: number }) 
             d="M0 170 Q 450 158 900 170 L900 240 L0 240 Z"
             fill="url(#plantSoil)"
           />
-          <rect y="204" width="900" height="36" fill="#A98A63" />
-          <rect y="230" width="900" height="10" fill="#B39370" />
+          <rect
+            y="204"
+            width="900"
+            height="36"
+            fill={visual.soilBand}
+            style={{ transition: "fill 520ms ease" }}
+          />
+          <rect
+            y="230"
+            width="900"
+            height="10"
+            fill={visual.soilEdge}
+            style={{ transition: "fill 520ms ease" }}
+          />
 
           <g fill="#5E4633" opacity="0.28">
             <ellipse cx="210" cy="222" rx="20" ry="6" />
@@ -203,7 +240,44 @@ export function PlantScene({ mode, value }: { mode: PlantMode; value: number }) 
             <ellipse cx="120" cy="238" rx="12" ry="4" />
           </g>
 
-          <g opacity={visual.salt} fill="#FFFFFF">
+          {/* จุดเหลืองจาโรไซต์ในดินเปรี้ยวจัด */}
+          <g
+            filter="url(#mottleBlur)"
+            style={{ opacity: visual.mottle, transition: "opacity 520ms ease" }}
+          >
+            {MOTTLES.map((spot, index) => (
+              <ellipse
+                key={index}
+                cx={spot.x}
+                cy={spot.y}
+                rx={spot.rx}
+                ry={spot.ry}
+                fill={spot.warm === 0 ? "#DDB246" : "#C68C3A"}
+                opacity="0.8"
+              />
+            ))}
+          </g>
+
+          {/* ผิวดินออกขาวในดินด่าง */}
+          <g
+            fill="#F4EFE2"
+            style={{ opacity: visual.crust, transition: "opacity 520ms ease" }}
+          >
+            {SALT.map((patch, index) => (
+              <ellipse
+                key={index}
+                cx={patch.x}
+                cy={patch.y}
+                rx={patch.rx}
+                ry={patch.ry}
+              />
+            ))}
+          </g>
+
+          <g
+            fill="#FFFFFF"
+            style={{ opacity: visual.salt, transition: "opacity 520ms ease" }}
+          >
             {SALT.map((crystal, index) => (
               <ellipse
                 key={index}
@@ -296,6 +370,12 @@ export function PlantScene({ mode, value }: { mode: PlantMode; value: number }) 
         <p className="text-xs leading-relaxed">{visual.caption}</p>
         <p className="text-[11px]" style={{ color: "rgba(36, 49, 42, 0.5)" }}>
           เงาจาง ๆ = ขนาดถ้าดินสมบูรณ์
+        </p>
+        <p
+          className="w-full text-[11px] leading-relaxed"
+          style={{ color: "rgba(36, 49, 42, 0.55)" }}
+        >
+          สีดินเป็นภาพสัญลักษณ์: เปรี้ยวจัดมีจุดเหลืองจาโรไซต์ ดินด่างและเค็มผิวดินออกขาว
         </p>
       </div>
     </div>
