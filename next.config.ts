@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  async rewrites() {
+    return [
+      { source: "/slides", destination: "/slides/index.html" },
+      { source: "/slides/", destination: "/slides/index.html" },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
